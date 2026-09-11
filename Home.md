@@ -1,1 +1,27 @@
-Welcome to the dsh-plugin-norm wiki!
+# dsh-plugin-norm Wiki
+
+> DSH 后端插件家族的**漂移屏蔽层**：家族中唯一允许面对官方接口的插件，官方版本迭代时的接口/包名漂移收敛进这一个包，家族其余插件只依赖它的稳定面。
+
+## 当前版本
+
+**v1.1.1**（main = d98fc7d）：适配官方 0.1.5-rc.1 / rc.2。
+
+## 页面导航
+
+- [[0.1.5-rc.2-适配说明]] — cordis 4 属性访问语义、ctx.get 优先模式、exact 免栅栏、dshVersion 锚点
+- [[插槽稳定面-规划]] — norm 1.2 方向：官方 slots 系统的家族封装（47 插槽推演结论）
+
+## 稳定面速览
+
+| 面 | 形态 | 消费方 |
+|---|---|---|
+| `GET /api/dsh-plugin-norm/caps` | 部署体检锚点（宿主形状探测 + dshVersion + degraded 清单） | dsh-launcher CheckupWindow |
+| `POST /api/dsh-plugin-norm/focus` | 会话跳转广播（承接 mini-dialog /api/mini/focus 职能） | dsh-mini-dialog ≥0.2.1 |
+| `WS /api/dsh-plugin-norm/ws` | 被动事件通道（hello 上报 caps、focus 推送与回执） | 预留 |
+| cordis 服务 `dshPluginNorm` | 家族插件经 ctx.get 惰性解析 | dsh-mini-dialog |
+
+## 使用红线
+
+1. 家族插件**禁止直接接触官方接口**——一切经 norm 稳定面或自有 exact 路由。
+2. exact 路由免认证机制在 0.1.5 仍成立（client-connection 栅栏不进 exact 表，已实测）。
+3. 单插件服务面探针一律 core:false 信息项，不进 degraded 清单制造狼来了。
